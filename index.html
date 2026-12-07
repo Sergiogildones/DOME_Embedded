@@ -1,84 +1,31 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>DOME | Embed Test</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOME | University of Oxford</title>
   <style>
-    :root { font-family: Arial, sans-serif; color: #002147; background: #f3f6f7; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    header { background: #205b6b; color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    header strong { font-size: 20px; }
-    main { max-width: 1300px; margin: auto; padding: 18px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
-    label { display: grid; gap: 5px; font-size: 13px; font-weight: bold; }
-    input { padding: 9px 11px; border: 1px solid #aebfc5; border-radius: 7px; min-width: 260px; }
-    button, a.button { background: #256e80; color: white; border: 0; border-radius: 7px; padding: 10px 14px; font-weight: bold; cursor: pointer; text-decoration: none; }
-    button.secondary { background: #002147; }
-    .frame-wrap { background: white; border: 1px solid #ccd8dd; border-radius: 10px; overflow: hidden; width: 100%; margin: 0 auto; }
-    .frame-wrap.mobile { max-width: 390px; }
-    iframe { display: block; border: 0; width: 100%; height: min(78vh, 900px); min-height: 480px; }
-    .hint { color: #475b65; font-size: 13px; line-height: 1.5; }
-    .status { font-size: 13px; margin: 8px 0; }
-    @media (max-width: 600px) { main { padding: 10px; } header { padding: 12px; } input { min-width: 0; width: 100%; } .controls label { width: 100%; } iframe { height: 76dvh; min-height: 400px; } }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
   </style>
 </head>
 <body>
-<header><strong>DOME</strong><span>University Map | Embed POC</span></header>
-<main>
-  <div class="controls">
-    <label>Building OBJECTID (optional)
-      <input id="objectid" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 2">
-    </label>
-    <button id="load">Load map</button>
-    <button id="mobile" class="secondary" aria-pressed="false">Mobile width preview</button>
-    <a id="open" class="button" href="#" target="_blank" rel="noopener noreferrer">Open full DOME</a>
-  </div>
-  <p class="hint">Use this page to test the published Experience Builder app in an iframe. The optional OBJECTID parameter uses the data source identifier observed in your earlier DOME links; verify that it still selects the intended building.</p>
-  <p id="status" class="status" role="status"></p>
-  <div id="wrap" class="frame-wrap">
-    <iframe id="dome" title="DOME University Info Map" loading="eager" allow="fullscreen; geolocation" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
-  <p class="hint">If the iframe stays blank or asks for sign-in, check the app's sharing permissions and whether embedding is permitted. GitHub Pages cannot override ArcGIS access controls.</p>
-</main>
-<script>
-  const base = 'https://experience.arcgis.com/experience/920bdb4ddfd6443f8246c3b1988e20bb/page/University-Info-Map';
-  const source = 'dataSource_9-Buildings_for_maps_and_dashboards_5052';
-  const input = document.getElementById('objectid');
-  const frame = document.getElementById('dome');
-  const open = document.getElementById('open');
-  const status = document.getElementById('status');
-  const params = new URLSearchParams(location.search);
-  if (/^\d+$/.test(params.get('objectid') || '')) input.value = params.get('objectid');
-  function buildUrl() {
-    const id = input.value.trim();
-    if (id && !/^\d+$/.test(id)) throw new Error('OBJECTID must be a non-negative whole number.');
-    if (!id) return base;
-    const dataSelection = `id:${source}:${id}`;
-    return `${base}#data_s=${encodeURIComponent(dataSelection)}`;
-  }
-  function load() {
-    try {
-      const url = buildUrl();
-      frame.src = url;
-      open.href = url;
-      status.textContent = input.value.trim() ? `Loading building OBJECTID ${input.value.trim()}.` : 'Loading the default DOME view.';
-      const next = new URL(location.href);
-      if (input.value.trim()) next.searchParams.set('objectid', input.value.trim());
-      else next.searchParams.delete('objectid');
-      history.replaceState(null, '', next);
-    } catch (e) { status.textContent = e.message; }
-  }
-  document.getElementById('load').addEventListener('click', load);
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
-  document.getElementById('mobile').addEventListener('click', e => {
-    const mobile = document.getElementById('wrap').classList.toggle('mobile');
-    e.currentTarget.setAttribute('aria-pressed', String(mobile));
-    e.currentTarget.textContent = mobile ? 'Full width preview' : 'Mobile width preview';
-  });
-  load();
-</script>
+  <iframe
+    src="https://experience.arcgis.com/experience/920bdb4ddfd6443f8246c3b1988e20bb/page/University-Info-Map"
+    title="DOME University Map"
+    allowfullscreen>
+  </iframe>
 </body>
 </html>
