@@ -3,7 +3,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
   <title>DOME | University of Oxford</title>
 
@@ -27,10 +28,44 @@
 </head>
 
 <body>
+
   <iframe
-    src="https://experience.arcgis.com/experience/920bdb4ddfd6443f8246c3b1988e20bb/page/University-Info-Map"
+    id="dome-map"
     title="DOME University Map"
+    allow="geolocation; fullscreen"
     allowfullscreen>
   </iframe>
+
+  <script>
+    const DOME_URL =
+      "https://experience.arcgis.com/experience/" +
+      "920bdb4ddfd6443f8246c3b1988e20bb/" +
+      "page/University-Info-Map";
+
+    const BUILDINGS_SOURCE =
+      "dataSource_9-Buildings_for_maps_and_dashboards_5052";
+
+    const params = new URLSearchParams(
+      window.location.search
+    );
+
+    const building = params.get("building");
+
+    let iframeURL = DOME_URL;
+
+    // Only accept numeric OBJECTIDs
+    if (building && /^[1-9]\d*$/.test(building)) {
+
+      const selection =
+        "id:" + BUILDINGS_SOURCE + ":" + building;
+
+      iframeURL +=
+        "#data_s=" + encodeURIComponent(selection) +
+        "&zoom_to_selection=true";
+    }
+
+    document.getElementById("dome-map").src = iframeURL;
+  </script>
+
 </body>
 </html>
